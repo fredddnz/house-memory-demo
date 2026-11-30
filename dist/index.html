@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore a fictional House Memory record with documents, owner recollections and open questions.">
+  <title>House Memory</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./demo.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="House Memory home">
+      <span class="brand-mark" aria-hidden="true">HM</span>
+      <span>House Memory</span>
+    </a>
+    <a class="quiet-link" href="https://github.com/fredddnz/house-memory-demo">View source on GitHub</a>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <h1>A record of what you know about your home</h1>
+      <p>Keep documents and owner notes with the home. When it is time to share the record, each entry shows what supports it and what still needs checking.</p>
+      <a class="primary-link" href="#sample">Explore the sample record</a>
+    </section>
+    <section class="sample" id="sample" aria-labelledby="sample-title">
+      <header class="sample-header">
+        <div>
+          <p class="sample-label">Fictional demonstration</p>
+          <h2 id="sample-title">Sample home record</h2>
+        </div>
+        <p>See how each entry would appear in a shared record. Open an entry to read its source or see what is missing.</p>
+      </header>
+      <div class="filter-row" role="group" aria-label="Filter by evidence type">
+        <button type="button" data-filter="all" aria-pressed="true">All entries</button>
+        <button type="button" data-filter="document" aria-pressed="false">Document</button>
+        <button type="button" data-filter="recollection" aria-pressed="false">Owner recollection</button>
+        <button type="button" data-filter="unknown" aria-pressed="false">Unknown</button>
+      </div>
+      <p id="entry-count" class="entry-count" role="status">3 entries</p>
+      <div class="record-grid">
+        <article class="record" data-evidence="document">
+          <span class="evidence-label document">Document</span>
+          <h3>Heat pump service</h3>
+          <p>An invoice records a filter clean and system check in May 2024.</p>
+          <details>
+            <summary>View invoice excerpt</summary>
+            <blockquote>Cleaned indoor filters and completed the operating check.</blockquote>
+            <p class="source-note">Fictional service invoice HM-DEMO-01, page 1</p>
+          </details>
+        </article>
+        <article class="record" data-evidence="recollection">
+          <span class="evidence-label recollection">Owner recollection</span>
+          <h3>Gutter maintenance</h3>
+          <p>The owner recalls clearing the gutters each autumn.</p>
+          <details>
+            <summary>View owner note</summary>
+            <blockquote>I usually cleared the gutters after the leaves fell.</blockquote>
+            <p class="source-note">Fictional owner note recorded in June 2024</p>
+          </details>
+        </article>
+        <article class="record" data-evidence="unknown">
+          <span class="evidence-label unknown">Unknown</span>
+          <h3>Roof installation date</h3>
+          <p>The installation date is still unverified.</p>
+          <details>
+            <summary>View what needs checking</summary>
+            <p class="source-note">Look for a dated invoice, warranty or other installation record.</p>
+          </details>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <p>House Memory</p>
+    <p>Fictional examples shown for demonstration.</p>
+  </footer>
+</body>
+</html>
