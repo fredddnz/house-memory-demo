@@ -1,13 +1,19 @@
-# House Memory Demo
+# House Memory
 
-[Open the live House Memory demo](https://house-memory.zhengfucheng0506.chatgpt.site/)
+A record for a home's documents and owner notes, with the source of each entry shown alongside it.
 
-House Memory keeps property documents and owner notes in a record that shows the source of each entry.
+**[Live demo](https://house-memory.zhengfucheng0506.chatgpt.site/)**
 
-This English demo illustrates a shared home record with three kinds of evidence.
+<a href="https://house-memory.zhengfucheng0506.chatgpt.site/#sample"><img src="docs/live-demo.jpg" width="800" alt="House Memory demo landing page with the Explore the sample record button"></a>
 
-- **Document** entries point to a specific source.
-- **Owner recollection** entries preserve what an owner remembers.
-- **Unknown** entries show what still needs to be checked.
+## Try the sample record
 
-The sample home, entries and source excerpts are fictional. The demo runs entirely in the browser. Open `dist/index.html` to explore the sample and filter it by evidence type.
+1. Choose **Explore the sample record**.
+2. Filter by **Document** and open the heat pump service invoice excerpt.
+3. Switch to **Owner recollection** or **Unknown** to see a different level of evidence.
+
+The records and source excerpts are fictional. The demo runs in the browser.
+
+## Run locally
+
+Open [`dist/index.html`](dist/index.html) in a browser. The [demo script](dist/demo.js) handles the filters and record count.
