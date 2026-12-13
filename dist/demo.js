@@ -1,6 +1,9 @@
 const $ = selector => document.querySelector(selector);
 const labels = { document: 'Document', recollection: 'Owner recollection', unknown: 'Unknown' };
 const paths = {
+  drag:'m8 7-5 5 5 5m8-10 5 5-5 5',
+  book:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14',
+  play:'M8 5l11 7-11 7z',
   help: 'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M9 9a3 3 0 1 1 5 2.2q-2 1-2 3M12 17h.01',
   location:'M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
   copy:'M8 7h12v15H8zM4 17V2h11',
@@ -80,7 +83,7 @@ for (const entry of entries) {
   $('#pins').append(pin);
 }
 
-const search = $('input');
+const search = $('.search input');
 const select = $('select');
 const rows = new Map();
 for (const entry of entries) {
@@ -164,21 +167,21 @@ for (const entry of copy) {
   $('#published').append(section);
 }
 
-let lastScroll = 0;
 function route() {
   const preview = location.hash === '#buyer';
-  if (preview) lastScroll = window.scrollY;
-  $('#workspace').hidden = preview;
+  const records = ['#records-view', '#sample'].includes(location.hash);
+  for (const dialog of document.querySelectorAll('dialog[open]')) dialog.close();
+  $('#home').hidden = preview || records;
+  $('#workspace').hidden = !records;
   $('#buyer').hidden = !preview;
-  document.title = (preview ? 'Buyer copy · ' : '') + 'Kōwhai Villa · House Memory';
-  if (preview) {
-    window.scrollTo(0, 0);
-    $('#buyer h1').focus({ preventScroll: true });
-  } else if (location.hash === '#sample') {
+  document.title = (preview ? 'Buyer copy · ' : records ? 'Records · ' : '') + 'Kōwhai Villa · House Memory';
+  window.scrollTo(0, 0);
+  if (location.hash === '#sample') {
     $('#sample').focus({ preventScroll: true });
     $('#sample').scrollIntoView({ block: 'nearest' });
-  } else {
-    window.scrollTo(0, lastScroll);
+  } else if (location.hash) {
+    const target = preview ? '#buyer h1' : records ? '#workspace .brand' : '#home h1';
+    $(target).focus({ preventScroll: true });
   }
 }
 $('#print').onclick = () => window.print();

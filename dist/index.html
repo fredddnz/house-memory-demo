@@ -8,20 +8,74 @@
   <title>House Memory · Kōwhai Villa</title>
   <link rel="icon" href="./house.svg">
   <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./explore.css">
   <script defer src="./record.js"></script>
   <script defer src="./demo.js"></script>
+  <script defer src="./explore.js"></script>
 </head>
 <body>
-  <main id="workspace">
-    <a href="#sample" class="skip">Skip to records</a>
+  <main id="home">
     <header class="top">
       <div class="brand"><img src="./house.svg" width="36" height="36" alt="">House Memory</div>
+      <nav aria-label="Main">
+        <a href="#home" aria-current="page">Explore</a>
+        <a href="#records-view">Records</a>
+        <a href="#buyer">Buyer copy</a>
+      </nav>
+      <button class="help" id="intro-help"><i data-icon="help"></i>How it works</button>
+    </header>
+    <section class="exhibit" aria-label="Explore Kōwhai Villa">
+      <div class="narrative">
+        <div id="opening">
+          <p class="place"><i data-icon="location"></i>Kōwhai Villa <span></span> Auckland, NZ</p>
+          <h1 tabindex="-1"><span>If these walls</span> <em>could talk.</em></h1>
+          <p class="lead">Discover the history of a home through its documents, the owner’s memories and the questions still open.</p>
+          <div class="actions">
+            <a class="primary" href="#records-view"><i data-icon="book"></i>Explore records</a>
+            <button id="tour-start"><i data-icon="play"></i>Take a tour</button>
+          </div>
+        </div>
+        <div id="tour" hidden>
+          <button id="tour-end"><i data-icon="close"></i>Exit tour</button>
+          <div id="chapter" aria-live="polite" aria-atomic="true"></div>
+          <div class="actions">
+            <button id="previous">Previous</button>
+            <button id="next" class="primary">Next story</button>
+          </div>
+        </div>
+      </div>
+      <div class="viewer">
+        <div id="model" style="--slice:45%">
+          <div class="island">
+            <img src="./outside.webp" width="1254" height="1254" draggable="false" alt="Miniature of Kōwhai Villa with a veranda, garden and picket fence.">
+            <img src="./inside.webp" width="1254" height="1254" draggable="false" alt="Cutaway showing a bedroom, hot water cylinder, kitchen and living room.">
+          </div>
+          <div class="scan" aria-hidden="true"><span><i data-icon="drag"></i></span></div>
+          <div id="spots"></div>
+        </div>
+        <div class="compare">
+          <button id="exterior">Exterior</button>
+          <input id="slice" type="range" min="0" max="100" value="45" aria-label="Reveal interior" aria-describedby="hint">
+          <button id="interior">Interior</button>
+        </div>
+      </div>
+    </section>
+    <footer class="foot">
+      <span>Fictional sample home</span>
+      <span id="hint"><i data-icon="drag"></i>Drag to reveal the rooms. Select a marker to read its record.</span>
+    </footer>
+    <noscript>Enable JavaScript to use the house and its records.</noscript>
+  </main>
+  <main id="workspace" hidden>
+    <a href="#sample" class="skip">Skip to records</a>
+    <header class="top">
+      <a href="#home" class="brand" aria-label="House Memory home"><img src="./house.svg" width="36" height="36" alt="">House Memory</a>
       <button class="help" id="help"><i data-icon="help"></i>How it works</button>
       <span class="profile"><span aria-hidden="true">M</span>Mia<span class="role">Sample owner</span></span>
     </header>
     <section class="scene" aria-labelledby="name">
       <div class="landscape">
-        <img src="./villa.webp" alt="Illustration of a fictional Auckland villa with a metal roof, white veranda and garden." width="1586" height="992" fetchpriority="high">
+        <img src="./villa.webp" loading="lazy" alt="Illustration of a fictional Auckland villa with a metal roof, white veranda and garden." width="1586" height="992">
         <div id="pins"></div>
       </div>
       <div class="identity">
@@ -76,7 +130,7 @@
   <dialog id="guide" aria-labelledby="guide-title">
     <form method="dialog"><button aria-label="Close guide" autofocus><i data-icon="close"></i></button></form>
     <h2 id="guide-title">How it works</h2>
-    <h3>Explore the house</h3><p>Select a label on the villa or open a record. Search by a feature, an invoice number or a phrase from a note.</p>
+    <h3>Explore the house</h3><p>Drag the divider to uncover the rooms. Select a marker or open a record. Search by a feature, an invoice number or a phrase from a note.</p>
     <h3>Check the source</h3><p>Documents include a page and excerpt. Owner recollections name the person and date. Unknowns explain what evidence is missing.</p>
     <h3>Preview the buyer copy</h3><p>The copy includes all five buyer entries, even unresolved questions. It leaves out the owner-only note. Use your browser to print it or save a PDF.</p>
     <p class="fine">This public sample uses fictional data throughout. No uploads, accounts or messages.</p>
