@@ -1,19 +1,28 @@
 # House Memory
 
-A record for a home's documents and owner notes, with the source of each entry shown alongside it.
+Explore a fictional Auckland home, check what supports each entry and print a buyer copy. The demo runs entirely in the browser.
 
-**[Live demo](https://house-memory.zhengfucheng0506.chatgpt.site/)**
+![Kōwhai Villa with four interactive house labels, a source breakdown and six records](docs/live-demo.jpg)
 
-<a href="https://house-memory.zhengfucheng0506.chatgpt.site/#sample"><img src="docs/live-demo.jpg" width="800" alt="House Memory demo landing page with the Explore the sample record button"></a>
+## Try the walkthrough
 
-## Try the sample record
+Open [dist/index.html](dist/index.html) from a local checkout in a modern browser with JavaScript enabled. No build, account or API key is required. The [hosted demo](https://house-memory.zhengfucheng0506.chatgpt.site/) may show an earlier release.
 
-1. Choose **Explore the sample record**.
-2. Filter by **Document** and open the heat pump service invoice excerpt.
-3. Switch to **Owner recollection** or **Unknown** to see a different level of evidence.
+1. Select **Heat pump** on the villa to find the invoice excerpt and page number. Press Escape to return.
+2. Choose **Owner recollection** in the source chart. Open **Garden plans** to see an owner-only example.
+3. Search for `veranda` to find an owner note. Select the centre of the chart to clear filters.
+4. Choose **Preview buyer copy**. Check that the roof date is still unknown and the garden note is absent. Choose **Print or save PDF** to use the browser’s print dialog.
 
-The records and source excerpts are fictional. The demo runs in the browser.
+## Scope
 
-## Run locally
+All records, quotes, people and the AI-generated villa are fictional. Even the owner-only example is in the public JavaScript. The preview demonstrates which entries appear in a buyer copy. It provides no access control or private storage. Never add real records to this repository.
 
-Open [`dist/index.html`](dist/index.html) in a browser. The [demo script](dist/demo.js) handles the filters and record count.
+The source breakdown counts all six examples. Search narrows the list. The buyer copy uses its own explicit list of permitted fields and always includes the same five entries.
+
+## Verify
+
+Run `node --test` with Node.js 22 or later. The tests exercise source filtering, preservation of unknowns and buyer-copy field selection. To check printing, preview the copy with a filter active, then print again with the owner note open. Both outputs should include all five buyer entries and omit the owner note.
+
+## Design reference
+
+The spatial layout and layered motion were inspired by [Felvra’s Loto concept](https://www.instagram.com/felvrabr/reel/DfmfYh9BP4I/) in the [studio portfolio](https://felvra.com.br/portfolio). House Memory uses its own artwork and interface.

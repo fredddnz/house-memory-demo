@@ -3,76 +3,88 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Explore a fictional House Memory record with documents, owner recollections and open questions.">
-  <title>House Memory</title>
+  <meta name="theme-color" content="#141f18">
+  <meta name="description" content="Explore Kōwhai Villa, a fictional home in Auckland. Inspect the source behind each entry and preview a printable buyer copy.">
+  <title>House Memory · Kōwhai Villa</title>
+  <link rel="icon" href="./house.svg">
   <link rel="stylesheet" href="./styles.css">
-  <script src="./demo.js" defer></script>
+  <script defer src="./record.js"></script>
+  <script defer src="./demo.js"></script>
 </head>
 <body>
-  <header class="site-header">
-    <a class="brand" href="./" aria-label="House Memory home">
-      <span class="brand-mark" aria-hidden="true">HM</span>
-      <span>House Memory</span>
-    </a>
-    <a class="quiet-link" href="https://github.com/fredddnz/house-memory-demo">View source on GitHub</a>
-  </header>
-  <main>
-    <section class="intro" aria-labelledby="page-title">
-      <h1>A record of what you know about your home</h1>
-      <p>Keep documents and owner notes with the home. When it is time to share the record, each entry shows what supports it and what still needs checking.</p>
-      <a class="primary-link" href="#sample">Explore the sample record</a>
+  <main id="workspace">
+    <a href="#sample" class="skip">Skip to records</a>
+    <header class="top">
+      <div class="brand"><img src="./house.svg" width="36" height="36" alt="">House Memory</div>
+      <button class="help" id="help"><i data-icon="help"></i>How it works</button>
+      <span class="profile"><span aria-hidden="true">M</span>Mia<span class="role">Sample owner</span></span>
+    </header>
+    <section class="scene" aria-labelledby="name">
+      <div class="landscape">
+        <img src="./villa.webp" alt="Illustration of a fictional Auckland villa with a metal roof, white veranda and garden." width="1586" height="992" fetchpriority="high">
+        <div id="pins"></div>
+      </div>
+      <div class="identity">
+        <h1 id="name">Kōwhai Villa</h1>
+        <p><i data-icon="location"></i>Auckland, NZ <span>Fictional demo</span></p>
+      </div>
     </section>
-    <section class="sample" id="sample" aria-labelledby="sample-title">
-      <header class="sample-header">
-        <div>
-          <p class="sample-label">Fictional demonstration</p>
-          <h2 id="sample-title">Sample home record</h2>
+    <div class="summary">
+      <section class="glass breakdown" aria-labelledby="sources">
+        <h2 id="sources">Record sources</h2>
+        <div class="chart">
+          <button class="donut" id="all" aria-label="Show all records"><strong></strong> Total</button>
+          <div id="legend"></div>
         </div>
-        <p>See how each entry would appear in a shared record. Open an entry to read its source or see what is missing.</p>
-      </header>
-      <div class="filter-row" role="group" aria-label="Filter by evidence type">
-        <button type="button" data-filter="all" aria-pressed="true">All entries</button>
-        <button type="button" data-filter="document" aria-pressed="false">Document</button>
-        <button type="button" data-filter="recollection" aria-pressed="false">Owner recollection</button>
-        <button type="button" data-filter="unknown" aria-pressed="false">Unknown</button>
+      </section>
+      <section class="glass sharing" aria-labelledby="sharing">
+        <h2 id="sharing"><i data-icon="copy"></i>Buyer copy</h2>
+        <div class="distribution"><p id="visibility"></p><div id="segments" aria-hidden="true"></div></div>
+        <a class="primary" id="preview" href="#buyer"><i data-icon="eye"></i>Preview buyer copy</a>
+      </section>
+    </div>
+    <section class="glass records" id="sample" aria-labelledby="records" tabindex="-1">
+      <div class="panel-head"><h2 id="records">Home records</h2><span id="total" role="status" aria-live="polite"></span></div>
+      <div class="controls">
+        <label class="search"><i data-icon="search"></i><input type="search" aria-label="Search records" placeholder="Search records" autocomplete="off"></label>
+        <label class="select"><i data-icon="filter"></i><select aria-label="Filter by source">
+          <option value="all">All sources</option>
+          <option value="document">Document</option>
+          <option value="recollection">Owner recollection</option>
+          <option value="unknown">Unknown</option>
+        </select><i data-icon="down"></i></label>
       </div>
-      <p id="entry-count" class="entry-count" role="status">3 entries</p>
-      <div class="record-grid">
-        <article class="record" data-evidence="document">
-          <span class="evidence-label document">Document</span>
-          <h3>Heat pump service</h3>
-          <p>An invoice records a filter clean and system check in May 2024.</p>
-          <details>
-            <summary>View invoice excerpt</summary>
-            <blockquote>Cleaned indoor filters and completed the operating check.</blockquote>
-            <p class="source-note">Fictional service invoice HM-DEMO-01, page 1</p>
-          </details>
-        </article>
-        <article class="record" data-evidence="recollection">
-          <span class="evidence-label recollection">Owner recollection</span>
-          <h3>Gutter maintenance</h3>
-          <p>The owner recalls clearing the gutters each autumn.</p>
-          <details>
-            <summary>View owner note</summary>
-            <blockquote>I usually cleared the gutters after the leaves fell.</blockquote>
-            <p class="source-note">Fictional owner note recorded in June 2024</p>
-          </details>
-        </article>
-        <article class="record" data-evidence="unknown">
-          <span class="evidence-label unknown">Unknown</span>
-          <h3>Roof installation date</h3>
-          <p>The installation date is still unverified.</p>
-          <details>
-            <summary>View what needs checking</summary>
-            <p class="source-note">Look for a dated invoice, warranty or other installation record.</p>
-          </details>
-        </article>
-      </div>
+      <div id="rows"></div>
+      <div id="empty" hidden><p>No records match your search.</p><button class="primary" id="reset">Clear search and filters</button></div>
+      <noscript>Turn on JavaScript to explore these fictional records or preview a buyer copy.</noscript>
     </section>
   </main>
-  <footer class="site-footer">
-    <p>House Memory</p>
-    <p>Fictional examples shown for demonstration.</p>
-  </footer>
+  <main id="buyer" hidden>
+    <nav aria-label="Buyer copy actions">
+      <a href="#sample" id="back">Back to records</a>
+      <button id="print" class="primary"><i data-icon="print"></i>Print or save PDF</button>
+    </nav>
+    <p class="notice">Preview only. Search and filters don’t change this copy. Owner-only notes stay out. Nothing has been sent.</p>
+    <article class="paper">
+      <header><strong>House Memory</strong><span>Buyer copy · Fictional sample</span></header>
+      <h1 tabindex="-1">Kōwhai Villa</h1>
+      <p>Auckland, New Zealand · <span id="included"></span></p>
+      <div id="published"></div>
+      <footer>Fictional demonstration. Excerpts describe the supplied records. They do not establish the current condition of the home.</footer>
+    </article>
+  </main>
+  <dialog id="guide" aria-labelledby="guide-title">
+    <form method="dialog"><button aria-label="Close guide" autofocus><i data-icon="close"></i></button></form>
+    <h2 id="guide-title">How it works</h2>
+    <h3>Explore the house</h3><p>Select a label on the villa or open a record. Search by a feature, an invoice number or a phrase from a note.</p>
+    <h3>Check the source</h3><p>Documents include a page and excerpt. Owner recollections name the person and date. Unknowns explain what evidence is missing.</p>
+    <h3>Preview the buyer copy</h3><p>The copy includes all five buyer entries, even unresolved questions. It leaves out the owner-only note. Use your browser to print it or save a PDF.</p>
+    <p class="fine">This public sample uses fictional data throughout. No uploads, accounts or messages.</p>
+    <a href="https://github.com/fredddnz/house-memory-demo">View source on GitHub</a>
+  </dialog>
+  <dialog id="detail" aria-labelledby="detail-title">
+    <form method="dialog"><button aria-label="Close record" autofocus><i data-icon="close"></i></button></form>
+    <div id="evidence"></div>
+  </dialog>
 </body>
 </html>
