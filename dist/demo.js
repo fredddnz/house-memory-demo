@@ -50,10 +50,18 @@ function inspect(entry) {
   const title = el('h2', entry.title);
   title.id = 'detail-title';
   const included = entry.audience === 'buyer';
+  const reviewBtn = el('button', 'Review this entry', 'review-btn');
+  reviewBtn.onclick = () => {
+    if (window.HMReview && entry.audience === 'buyer') {
+      window.HMReview.open(entry.id);
+    }
+    $('#detail').close();
+  };
   $('#evidence').replaceChildren(
     el('span', labels[entry.kind], 'kind ' + entry.kind), title, el('p', entry.summary),
     el('h3', { document: 'Document excerpt', recollection: 'Owner note', unknown: 'What to check' }[entry.kind]),
-    sourceText(entry), el('p', included ? 'Included in buyer copy' : 'Owner only · Excluded from buyer copy', 'scope')
+    sourceText(entry), el('p', included ? 'Part of the five records for review' : 'Owner only · Excluded from buyer copy', 'scope'),
+    ...(entry.audience === 'buyer' ? [reviewBtn] : [])
   );
   $('#detail').showModal();
 }
@@ -151,39 +159,3 @@ for (const [kind, name] of Object.entries(labels)) {
 $('.donut strong').textContent = entries.length;
 $('.donut').style.setProperty('--segments', 'conic-gradient(' + arcs.join(',') + ')');
 update();
-
-// The buyer view is independent of the current search, visible rows and open dialog.
-const copy = buyerCopy(entries);
-$('#visibility').textContent = copy.length + ' included   ·   ' + (entries.length - copy.length) + ' owner only';
-for (let i = 0; i < entries.length; i++) {
-  const segment = el('span', '', i < copy.length ? 'included' : '');
-  segment.style.setProperty('--index', i);
-  $('#segments').append(segment);
-}
-$('#included').textContent = copy.length + ' entries';
-for (const entry of copy) {
-  const section = el('section');
-  section.append(el('h2', entry.title), el('strong', labels[entry.kind]), el('p', entry.summary), sourceText(entry));
-  $('#published').append(section);
-}
-
-function route() {
-  const preview = location.hash === '#buyer';
-  const records = ['#records-view', '#sample'].includes(location.hash);
-  for (const dialog of document.querySelectorAll('dialog[open]')) dialog.close();
-  $('#home').hidden = preview || records;
-  $('#workspace').hidden = !records;
-  $('#buyer').hidden = !preview;
-  document.title = (preview ? 'Buyer copy · ' : records ? 'Records · ' : '') + 'Kōwhai Villa · House Memory';
-  window.scrollTo(0, 0);
-  if (location.hash === '#sample') {
-    $('#sample').focus({ preventScroll: true });
-    $('#sample').scrollIntoView({ block: 'nearest' });
-  } else if (location.hash) {
-    const target = preview ? '#buyer h1' : records ? '#workspace .brand' : '#home h1';
-    $(target).focus({ preventScroll: true });
-  }
-}
-$('#print').onclick = () => window.print();
-window.addEventListener('hashchange', route);
-route();

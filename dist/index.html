@@ -9,9 +9,14 @@
   <link rel="icon" href="./house.svg">
   <link rel="stylesheet" href="./styles.css">
   <link rel="stylesheet" href="./explore.css">
+  <link rel="stylesheet" href="./review-view.css">
+  <link rel="stylesheet" href="./review-print.css">
   <script defer src="./record.js"></script>
+  <script defer src="./review.js"></script>
   <script defer src="./demo.js"></script>
   <script defer src="./explore.js"></script>
+  <script defer src="./review-view.js"></script>
+  <script defer src="./review-ui.js"></script>
 </head>
 <body>
   <main id="home">
@@ -31,7 +36,7 @@
           <h1 tabindex="-1"><span>If these walls</span> <em>could talk.</em></h1>
           <p class="lead">Discover the history of a home through its documents, the owner’s memories and the questions still open.</p>
           <div class="actions">
-            <a class="primary" href="#records-view"><i data-icon="book"></i>Explore records</a>
+            <a class="primary" href="#review"><i data-icon="book"></i>Review buyer copy</a>
             <button id="tour-start"><i data-icon="play"></i>Take a tour</button>
           </div>
         </div>
@@ -94,7 +99,7 @@
       <section class="glass sharing" aria-labelledby="sharing">
         <h2 id="sharing"><i data-icon="copy"></i>Buyer copy</h2>
         <div class="distribution"><p id="visibility"></p><div id="segments" aria-hidden="true"></div></div>
-        <a class="primary" id="preview" href="#buyer"><i data-icon="eye"></i>Preview buyer copy</a>
+        <a class="primary" id="preview" href="#review"><i data-icon="eye"></i>Preview buyer copy</a>
       </section>
     </div>
     <section class="glass records" id="sample" aria-labelledby="records" tabindex="-1">
@@ -113,18 +118,25 @@
       <noscript>Turn on JavaScript to explore these fictional records or preview a buyer copy.</noscript>
     </section>
   </main>
+  <main id="review" hidden></main>
   <main id="buyer" hidden>
-    <nav aria-label="Buyer copy actions">
+    <nav aria-label="Buyer copy actions" data-copy hidden>
       <a href="#sample" id="back">Back to records</a>
+      <a href="#review">Return to review</a>
+      <button id="withdraw-copy">Withdraw copy</button>
       <button id="print" class="primary"><i data-icon="print"></i>Print or save PDF</button>
     </nav>
-    <p class="notice">Preview only. Search and filters don’t change this copy. Owner-only notes stay out. Nothing has been sent.</p>
-    <article class="paper">
+    <div id="locked" hidden>
+      <p>Review and confirm all five records before generating your buyer copy.</p>
+      <a href="#review">Continue reviewing</a>
+    </div>
+    <p class="notice" data-copy hidden>Preview only. Search and filters don’t change this copy. Owner-only notes stay out. Nothing has been sent.</p>
+    <article class="paper" data-copy hidden>
       <header><strong>House Memory</strong><span>Buyer copy · Fictional sample</span></header>
       <h1 tabindex="-1">Kōwhai Villa</h1>
       <p>Auckland, New Zealand · <span id="included"></span></p>
       <div id="published"></div>
-      <footer>Fictional demonstration. Excerpts describe the supplied records. They do not establish the current condition of the home.</footer>
+      <footer>Fictional demonstration. Owner-selected excerpts describe the supplied records. They do not establish the current condition of the home. Buyer should conduct own due diligence.</footer>
     </article>
   </main>
   <dialog id="guide" aria-labelledby="guide-title">
@@ -132,7 +144,7 @@
     <h2 id="guide-title">How it works</h2>
     <h3>Explore the house</h3><p>Drag the divider to uncover the rooms. Select a marker or open a record. Search by a feature, an invoice number or a phrase from a note.</p>
     <h3>Check the source</h3><p>Documents include a page and excerpt. Owner recollections name the person and date. Unknowns explain what evidence is missing.</p>
-    <h3>Preview the buyer copy</h3><p>The copy includes all five buyer entries, even unresolved questions. It leaves out the owner-only note. Use your browser to print it or save a PDF.</p>
+    <h3>Review the buyer copy</h3><p>Confirm all five records in the review flow. The copy includes all five buyer entries, even unresolved questions. It leaves out the owner-only note. Use your browser to print it or save a PDF.</p>
     <p class="fine">This public sample uses fictional data throughout. No uploads, accounts or messages.</p>
     <a href="https://github.com/fredddnz/house-memory-demo">View source on GitHub</a>
   </dialog>
