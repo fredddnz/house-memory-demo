@@ -54,7 +54,7 @@ s.appendChild(el('p',dt,dc));
 s.appendChild(sourceText(item));
 pub.appendChild(s);
 });
-$('#included').textContent=items.length;
+$('#included').textContent=items.length+' records';
 document.querySelectorAll('[data-copy]').forEach(n=>n.hidden=false);
 $('#locked').hidden=true;
 location.hash='#buyer';
@@ -126,6 +126,14 @@ function route() {
   }
 
   updateVisibility();
+
+  if (selected === '#buyer' && snapshot) {
+    const h1 = $('#buyer h1');
+    if (h1) h1.focus({preventScroll: true});
+  } else if (selected === '#buyer' && !snapshot) {
+    const a = $('#locked a');
+    if (a) a.focus({preventScroll: true});
+  }
 
   if (location.hash === '#sample') {
     const sample = $('#sample');

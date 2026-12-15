@@ -117,7 +117,7 @@
       var active = i === index ? ' rv-step-active' : '';
       var done = decisions[queue[i].id] ? ' rv-step-done' : '';
       var ariaCur = i === index ? ' aria-current="step"' : '';
-      html += '<button class="rv-step' + active + done + '" data-action="select" data-index="' + i + '"' + ariaCur + '>';
+      html += '<button class="rv-step' + active + done + '" data-action="select" data-index="' + i + '"' + ariaCur + ' aria-label="' + (i+1) + '. ' + esc(stepTitle(queue[i])) + (decisions[queue[i].id] ? (decisions[queue[i].id]==='flag' ? ' Flagged by owner' : ' Reviewed') : '') + '">';
       html += '<span class="rv-step-num">' + (i + 1) + '</span>';
       html += '<span class="rv-step-label">' + esc(stepTitle(queue[i])) + '</span>';
       html += '</button>';
@@ -193,7 +193,7 @@
 
     html += '<div class="rv-decisions">';
     if (isUnknown) {
-      html += '<button class="rv-decision' + (dec === 'keep-unknown' ? ' rv-decision-active' : '') + '" data-action="decide" data-value="keep-unknown">Keep as unknown</button>';
+      html += '<button class="rv-decision' + (dec === 'keep-unknown' ? ' rv-decision-active' : '') + '" data-action="decide" data-value="keep-unknown" aria-pressed="' + (dec === 'keep-unknown') + '">Keep as unknown</button>';
     } else {
       html += '<button class="rv-decision' + (dec === 'match' ? ' rv-decision-active' : '') + '" data-action="decide" data-value="match" aria-pressed="' + (dec === 'match') + '">Matches source</button>';
       html += '<button class="rv-decision' + (dec === 'flag' ? ' rv-decision-active' : '') + '" data-action="decide" data-value="flag" aria-pressed="' + (dec === 'flag') + '">Flag mismatch</button>';
@@ -245,7 +245,7 @@
       html += '<span class="rv-item-title">' + esc(entry.title) + '</span>';
       html += '<span class="rv-item-kind">' + esc(entry.kind) + '</span>';
       html += '<span class="rv-item-decision">' + esc(flagLabel) + '</span>';
-      html += '<button class="rv-item-edit" data-action="select" data-index="' + j + '">Edit</button>';
+      html += '<button class="rv-item-edit" data-action="select" data-index="' + j + '" aria-label="Edit ' + esc(entry.title) + '">Edit</button>';
       html += '</div>';
     }
     html += '</div>';

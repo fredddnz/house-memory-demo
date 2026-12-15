@@ -128,3 +128,73 @@ test('the snapshot is an independent deep copy of frozen values', () => {
   assert.throws(() => { snapshot.push({}); }, TypeError);
   assert.throws(() => { snapshot[0].title = 'x'; }, TypeError);
 });
+
+const vm = require('node:vm');
+const fs = require('node:fs');
+
+function loadReviewView() {
+  const src = fs.readFileSync(require.resolve('../dist/review-view.js', { paths: [__dirname] }), 'utf8');
+  const ctx = { window: {} };
+  vm.runInNewContext(src, ctx);
+  return ctx.window.ReviewView.render;
+}
+
+function makeContainer() {
+  return { replaceChildren() {}, querySelector() { return null; }, innerHTML: '' };
+}
+
+test('review-view document entries render rv-quote with exact canonical quote', () => {
+  const render = loadReviewView();
+  const buyerDocs = entries.filter(e => e.kind === 'document' && e.audience === 'buyer');
+  assert.strictEqual(buyerDocs.length, 2);
+  for (const [index, entry] of buyerDocs.entries()) {
+    const container = makeContainer();
+    const queue = buyerDocs.map(e => ({ ...e }));
+    render(container, { queue, index, decisions: {}, consent: false, generated: false, summary: false }, {});
+    const html = container.innerHTML;
+    assert.ok(html.includes('<mark class="rv-quote">' + entry.quote + '</mark>'),
+      'rv-quote must contain exact canonical entry.quote for ' + entry.id);
+  }
+});
+
+test('review-view document entries extract invoice code, date, page from canonical source', () => {
+  const render = loadReviewView();
+  const buyerDocs = entries.filter(e => e.kind === 'document' && e.audience === 'buyer');
+  assert.strictEqual(buyerDocs.length, 2);
+  for (const [index, entry] of buyerDocs.entries()) {
+    const container = makeContainer();
+    const queue = buyerDocs.map(e => ({ ...e }));
+    render(container, { queue, index, decisions: {}, consent: false, generated: false, summary: false }, {});
+    const html = container.innerHTML;
+    const src = entry.source;
+    const codeMatch = src.match(/([A-Z]{2,}-[A-Z0-9-]+)/);
+    const pageMatch = src.match(/page\s+(\d+)/i);
+    const dateMatch = src.match(/·\s*(.+)$/);
+    assert.ok(codeMatch, 'source must contain invoice code for ' + entry.id);
+    assert.ok(html.includes('<span class="rv-invoice-code">' + codeMatch[1] + '</span>'),
+      'rv-invoice-code must match canonical source code for ' + entry.id);
+    assert.ok(pageMatch, 'source must contain page for ' + entry.id);
+    assert.ok(html.includes('<span class="rv-invoice-page">Page ' + pageMatch[1] + '</span>'),
+      'rv-invoice-page must match canonical source page for ' + entry.id);
+    assert.ok(dateMatch, 'source must contain date for ' + entry.id);
+    assert.ok(html.includes('<span class="rv-invoice-date">' + dateMatch[1] + '</span>'),
+      'rv-invoice-date must match canonical source date for ' + entry.id);
+  }
+});
+
+test('review-view recollection entries render rv-note-date matching source ignoring case', () => {
+  const render = loadReviewView();
+  const buyerRecs = entries.filter(e => e.kind === 'recollection' && e.audience === 'buyer');
+  assert.strictEqual(buyerRecs.length, 2);
+  for (const [index, entry] of buyerRecs.entries()) {
+    const container = makeContainer();
+    const queue = buyerRecs.map(e => ({ ...e }));
+    render(container, { queue, index, decisions: {}, consent: false, generated: false, summary: false }, {});
+    const html = container.innerHTML;
+    const expected = entry.source.split('·')[1].trim();
+    assert.match(expected, /^recorded \d{1,2} [a-z]+ \d{4}$/i);
+    const re = new RegExp('<span class="rv-note-date">' + expected.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '</span>', 'i');
+    assert.ok(re.test(html),
+      'rv-note-date must match canonical source ignoring case for ' + entry.id);
+  }
+});
